@@ -65,6 +65,31 @@
     border: none;
     padding-right:20px ;
 }
+.logout-btn {
+  margin-left: 15px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ff4d4d, #e84118);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 10px rgba(232, 65, 24, 0.3);
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #e84118, #c23616);
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 14px rgba(192, 57, 43, 0.4);
+}
+
+.logout-btn:active {
+  transform: translateY(0px);
+  box-shadow: 0px 2px 6px rgba(192, 57, 43, 0.3);
+}
+
 .cart-box{
     position: relative;
 }
