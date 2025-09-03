@@ -1,12 +1,12 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_KEY="AIzaSyDzqtFRYHbGrEknY4MNrbdiT-vhwyogYRQ";
+//const API_KEY="AIzaSyDzqtFRYHbGrEknY4MNrbdiT-vhwyogYRQ";
 
 export const verifyToken=createAsyncThunk("auth/verifyToken",async(token,{ rejectWithValue })=>{
     try {
         const res=await axios.post(
-            `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`,
+            `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${process.env.REACT_APP_API_KEY}`,
             {idToken:token}
         );
         return res.data.users[0];
@@ -17,7 +17,7 @@ export const verifyToken=createAsyncThunk("auth/verifyToken",async(token,{ rejec
 
 export const signUpUser=createAsyncThunk("auth/signup",async({email,password})=>{
     const res=await axios.post(
-        `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}`,
+        `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${process.env.REACT_APP_API_KEY}`,
         {
             email,
             password,
@@ -29,7 +29,7 @@ export const signUpUser=createAsyncThunk("auth/signup",async({email,password})=>
 
 export const loginUser=createAsyncThunk("auth/login",async({email,password})=>{
     const res=await axios.post(
-        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`,
+        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${process.env.REACT_APP_API_KEY}`,
         {
             email,
             password,
